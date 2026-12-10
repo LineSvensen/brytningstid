@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ScrollReveal from "../ScrollReveal";
+import trailerBg from "../../assets/tape2.webp";
 
 import bg2 from "../../assets/bluebg.webp";
 import gifVhs from "../../assets/brytningstid-trailer.gif";
@@ -20,7 +21,7 @@ export default function SecTwo() {
           bg-cover
           flex
           items-center
-          justify-center
+          justify-center mt-[-2px]  
         "
         style={{ backgroundImage: `url(${bg2})` }}
       >
@@ -41,22 +42,27 @@ export default function SecTwo() {
         </div>
 
         {/* Fade til svart */}
-        <div className="absolute bottom-0 left-0 w-full h-96 bg-gradient-to-b from-transparent to-black pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-96 bg-gradient-to-b from-transparent to-blue-950 pointer-events-none" />
       </section>
 
       {/* TRAILER SECTION */}
       <section
         id="trailer"
+        style={{ backgroundImage: `url(${trailerBg})` }}
         className="
+         bg-size-[380%_auto] sm:bg-cover
+         bg-center
+         bg-no-repeat max-w-full
           relative
           flex
           items-center
           justify-center
-          bg-olive-100
+          
+          bg-blue-950 
           text-night-black
-          px-6
+          px-6 lg:pt-8
           py-24
-          lg:py-32
+          lg:py-32 gap-8 
         "
       >
         <div
@@ -69,12 +75,12 @@ export default function SecTwo() {
             lg:flex-row
             items-center
             justify-center
-            gap-12
+             
             lg:gap-20 
           "
         >
           {/* GIF + FALLBACK */}
-          <div className="relative w-full  lg:w-1/2 order-2 lg:order-1   ">
+          <div className="relative w-full sm:max-w-xl lg:max-w-none lg:w-1/2 mx-auto order-2 lg:order-1">
             {/* Stillbilde */}
             <img
               src={imgVhsStill}
@@ -91,7 +97,7 @@ export default function SecTwo() {
               loading="lazy"
               onLoad={() => setGifLoaded(true)}
               onError={() => setGifLoaded(false)}
-              className={`absolute inset-0 w-full h-full object-cover  ${
+              className={`absolute inset-0 w-full h-full pb-16 sm:pb-0 lg:ml-8 object-contain ${
                 gifLoaded ? "visible" : "invisible"
               }`}
             />
@@ -101,7 +107,7 @@ export default function SecTwo() {
           <div
             className="
               w-full
-              lg:w-1/2
+              lg:w-1/3
               order-1
               lg:order-2
               flex
@@ -110,18 +116,18 @@ export default function SecTwo() {
               lg:items-start
               text-center
               lg:text-left 
-              gap-6
+              gap-8 p-4 
             "
           >
-            <span className=" text-2xl opacity-60  lacquer-regular">
-              Privat screening
-            </span>
+            {/* <span className=" text-2xl opacity-60  lacquer-regular">
+              Forespørsel
+            </span> */}
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-['Times_New_Roman'] font-bold uppercase">
+            <h2 className="text-3xl sm:mt-40 lg:mt-8 sm:text-4xl lg:text-5xl font-['Times_New_Roman'] font-bold uppercase">
               Se trailer
             </h2>
 
-            <p className="max-w-md   sm:text-lg leading-relaxed text-lg line-seed-jp-thin ">
+            <p className="max-w-[350px]   sm:text-lg leading-relaxed text-lg   lacquer-regular ">
               Traileren til Brytningstid er tilgjengelig på forespørsel. Ta
               kontakt for å få digital tilgang
             </p>
@@ -136,9 +142,9 @@ export default function SecTwo() {
                 border-black
                 px-8
                 py-4
-                 
-                tracking-widest line-seed-jp-thin
-                text-lg
+                 bg-egg-light/80
+                tracking-widest line-seed-jp-regular
+                text-base
                 hover:bg-sunset-yellow
                 hover:text-black
                 transition-colors
@@ -149,6 +155,7 @@ export default function SecTwo() {
             </a>
           </div>
         </div>
+        <div className="absolute bottom-0 left-0 w-full h-24 lg:h-62 bg-gradient-to-b from-transparent to-space-blue pointer-events-none" />
       </section>
     </>
   );
