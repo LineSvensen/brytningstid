@@ -31,6 +31,14 @@ export default function HeaderNav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    [paperBg, wheelOne, wheelTwo].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+      img.decode().catch(() => {});
+    });
+  }, []);
+
   // TRAILER NAV --------------------------------------
   // Handle trailer button
   const handleTrailerClick = () => {
@@ -119,7 +127,7 @@ export default function HeaderNav() {
     <header
       className={`
         fixed top-6 left-0 z-50 w-full flex text-egg
-        transition-all duration-300
+        transition-[padding] duration-300
         ${
           collapsed
             ? "justify-start pl-6 sm:pl-7"
@@ -142,17 +150,18 @@ export default function HeaderNav() {
             aria-label={open ? "Lukk meny" : "Åpne meny"}
             aria-expanded={open}
             className="
-      relative z-20
-      flex items-center justify-center
-      w-14 h-14
-      shrink-0
-      mt-2
-      cursor-pointer
-      bg-egg/90
-      rounded-full
-      shadow-lg
-      p-3
-    "
+  relative z-20
+  flex items-center justify-center
+  w-14 h-14
+  shrink-0
+  mt-2
+  cursor-pointer
+  bg-egg/90
+  rounded-full
+  shadow-lg
+  p-3
+  touch-manipulation
+"
           >
             <img
               src={open ? wheelTwo : wheelOne}
@@ -162,41 +171,34 @@ export default function HeaderNav() {
           </button>
 
           {/* Notislappmeny */}
-          {open && (
-            <nav
-              aria-label="Mobilmeny"
-              className="
-        absolute
-        top-12 left-0
-        w-64
-        z-10
-      "
-            >
-              <img
-                src={paperBg}
-                alt=""
-                className="
-          block
-          w-full h-auto
-          drop-shadow-xl
-          pointer-events-none
-        "
-              />
+          <nav
+            aria-label="Mobilmeny"
+            aria-hidden={!open}
+            inert={!open}
+            className={`
+    absolute top-12 left-0 w-64 z-10
+    ${open ? "visible" : "invisible pointer-events-none"}
+  `}
+          >
+            <img
+              src={paperBg}
+              alt=""
+              loading="eager"
+              className="block w-full h-auto pointer-events-none"
+            />
 
-              <div
-                className="
-          absolute inset-0
-          flex flex-col
-          items-center justify-center
-          gap-3
-          px-8 py-8
-          text-center
-        "
-              >
-                {links(true)}
-              </div>
-            </nav>
-          )}
+            <div
+              className="
+      absolute inset-0
+      flex flex-col
+      items-center justify-center
+      gap-3 px-8 py-8
+      text-center
+    "
+            >
+              {links(true)}
+            </div>
+          </nav>
         </div>
       )}
     </header>
